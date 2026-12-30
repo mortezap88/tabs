@@ -1,0 +1,6 @@
+{
+  "name": "BenchOS Workspace",
+  "description": "Voice-driven multi-pane AI workspace for phone repair bench work, personal journaling, and study.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

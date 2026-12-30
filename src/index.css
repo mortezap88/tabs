@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Light theme (Adaptive default when system prefers light) */
+:root {
+  color-scheme: light;
+  --bg-canvas: #f1f4f8;
+  --bg-header: #f8fafc;
+  --bg-pane: #ffffff;
+  --bg-subbar: #f4f6f9;
+  --bg-elevated: #ffffff;
+  --bg-input: #f1f5f9;
+  --bg-hover: rgba(15, 23, 42, 0.055);
+  --bg-active: rgba(15, 23, 42, 0.09);
+  --bg-card-user: #e8f1f5;
+  --bg-card-assistant: #f5f7fa;
+  --bg-overlay: rgba(15, 23, 42, 0.42);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #5b6778;
+  --accent-teal: #0d9488;
+  --accent-teal-text: #0f766e;
+  --accent-teal-bg: rgba(13, 148, 136, 0.11);
+  --accent-teal-border: rgba(13, 148, 136, 0.32);
+  --accent-amber-text: #b45309;
+  --accent-amber-bg: rgba(217, 119, 6, 0.11);
+  --accent-amber-border: rgba(217, 119, 6, 0.32);
+  --accent-rose-text: #be123c;
+  --accent-rose-bg: rgba(225, 29, 72, 0.1);
+  --accent-rose-border: rgba(225, 29, 72, 0.3);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.3);
+}
+
+/* Dark theme (Adaptive when system prefers dark) */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0c0e12;
+  --bg-header: #101319;
+  --bg-pane: #12151b;
+  --bg-subbar: #14171f;
+  --bg-elevated: #161a22;
+  --bg-input: #0c0e12;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.11);
+  --bg-card-user: #1a222c;
+  --bg-card-assistant: #151921;
+  --bg-overlay: rgba(0, 0, 0, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #e6e9ef;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7f8a9c;
+  --accent-teal: #2dd4bf;
+  --accent-teal-text: #5eead4;
+  --accent-teal-bg: rgba(20, 184, 166, 0.16);
+  --accent-teal-border: rgba(45, 212, 191, 0.38);
+  --accent-amber-text: #fcd34d;
+  --accent-amber-bg: rgba(245, 158, 11, 0.14);
+  --accent-amber-border: rgba(245, 158, 11, 0.38);
+  --accent-rose-text: #fda4af;
+  --accent-rose-bg: rgba(244, 63, 94, 0.15);
+  --accent-rose-border: rgba(244, 63, 94, 0.4);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.13);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Subtle utility scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+@keyframes patchHighlightFade {
+  0% {
+    background-color: rgba(45, 212, 191, 0.24);
+  }
+  70% {
+    background-color: rgba(45, 212, 191, 0.10);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.patch-line-flash {
+  animation: patchHighlightFade 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes micPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.mic-pulse {
+  animation: micPulse 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  #root {
+    transition: none;
+  }
+  .patch-line-flash,
+  .mic-pulse {
+    animation: none;
+  }
+}
